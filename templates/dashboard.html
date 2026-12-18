@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | SecureVault</title>
+</head>
+<body>
+    <h1>Welcome to SecureVault</h1>
+
+    <h2>Hello, {{ user.username }}!</h2>
+
+    <p>Your account is authenticated.</p>
+    <p>Email: {{ user.email }}</p>
+
+    <form method="POST" action="{{ url_for('logout') }}">
+        <input type="hidden" name="csrf_token"
+               value="{{ csrf_token() }}">
+        <button type="submit">Logout</button>
+    </form>
+</body>
+</html>
