@@ -2,28 +2,79 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Register | SecureVault</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | SecureVault</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
+
 <body>
-    <h1>Create Your Account</h1>
 
-    {% with messages = get_flashed_messages(with_categories=true) %}
-        {% for category, message in messages %}
-            <p>{{ message }}</p>
-        {% endfor %}
-    {% endwith %}
+    <div class="login-page">
 
-    <form method="POST">
-        {{ form.hidden_tag() }}
+        <div class="login-brand">
+            <div class="brand-icon">🔐</div>
+            <h1>Secure<span>Vault</span></h1>
+            <p>Start protecting your digital world.</p>
+        </div>
 
-        <p>{{ form.username.label }} {{ form.username() }}</p>
-        <p>{{ form.email.label }} {{ form.email() }}</p>
-        <p>{{ form.password.label }} {{ form.password() }}</p>
-        <p>{{ form.confirm_password.label }} {{ form.confirm_password() }}</p>
+        <div class="auth-container">
 
-        {{ form.submit() }}
-    </form>
+            <div class="login-heading">
+                <h2>Create Account</h2>
+                <p>Join SecureVault and keep your data protected.</p>
+            </div>
 
-    <p>Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST">
+                {{ form.hidden_tag() }}
+
+                <div class="form-group">
+                    {{ form.username.label }}
+                    {{ form.username(placeholder="Choose a username", autocomplete="username") }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.email.label }}
+                    {{ form.email(placeholder="Enter your email address", autocomplete="email") }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.password.label }}
+                    {{ form.password(placeholder="Create a strong password", autocomplete="new-password") }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.confirm_password.label }}
+                    {{ form.confirm_password(placeholder="Confirm your password", autocomplete="new-password") }}
+                </div>
+
+                {{ form.submit(class="login-button") }}
+            </form>
+
+            <div class="register-link">
+                <p>Already have an account?</p>
+                <a href="{{ url_for('login') }}">Sign in →</a>
+            </div>
+
+            <div class="security-notice">
+                🛡️ Your account is protected with secure authentication.
+            </div>
+
+        </div>
+
+        <footer class="login-footer">
+            SecureVault | Secure Data Protection
+        </footer>
+
+    </div>
+
 </body>
 </html>

@@ -3,100 +3,132 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Secure Notes | SecureVault</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f2f4f8;
-            margin: 0;
-            padding: 30px;
-        }
 
-        .container {
-            max-width: 750px;
-            margin: auto;
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-        }
-
-        textarea {
-            width: 100%;
-            min-height: 120px;
-            padding: 12px;
-            box-sizing: border-box;
-            margin: 12px 0;
-        }
-
-        button {
-            background: #173b70;
-            color: white;
-            padding: 12px 20px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        .note {
-            background: #eef3fa;
-            padding: 15px;
-            margin-top: 15px;
-            border-radius: 8px;
-            overflow-wrap: anywhere;
-        }
-
-        .message {
-            padding: 10px;
-            background: #e1f5e7;
-            margin: 10px 0;
-        }
-    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body>
-<div class="container">
 
-    <h1>SecureVault – Secure Notes</h1>
-    <p>Your confidential information is encrypted before storage.</p>
+<body class="secure-notes-page">
 
-    {% with messages = get_flashed_messages(with_categories=true) %}
-        {% for category, message in messages %}
-            <div class="message">{{ message }}</div>
-        {% endfor %}
-    {% endwith %}
+    <nav class="dashboard-navbar">
+        <div class="dashboard-logo">
+            🔐 Secure<span>Vault</span>
+        </div>
 
-    <h2>Save Confidential Information</h2>
+        <div class="dashboard-nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('secure_notes') }}">Secure Notes</a>
 
-    <form method="POST">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <form method="POST" action="{{ url_for('logout') }}">
+                <input type="hidden" name="csrf_token"
+                       value="{{ csrf_token() }}">
+                <button type="submit" class="logout-button">Logout</button>
+            </form>
+        </div>
+    </nav>
 
-        <textarea
-            name="content"
-            placeholder="Enter your confidential information..."
-            required
-        ></textarea>
+    <main class="notes-container">
 
-        <button type="submit">Encrypt & Save</button>
-    </form>
+        <section class="notes-heading">
+            <p class="section-label">PRIVATE & ENCRYPTED STORAGE</p>
+            <h1>Your Secure Notes 🔐</h1>
+            <p>Store confidential information with AES-256-GCM encryption.</p>
+        </section>
 
-    <hr>
-
-    <h2>Your Decrypted Notes</h2>
-
-    {% if records %}
-        {% for record in records %}
-            <div class="note">
-                <p>{{ record.content }}</p>
-                <small>Saved: {{ record.created_at }}</small>
+        <section class="encryption-status">
+            <div class="encryption-icon">🛡️</div>
+            <div>
+                <h3>Encryption Protection Active</h3>
+                <p>Your notes are encrypted before being stored in the database.</p>
             </div>
-        {% endfor %}
-    {% else %}
-        <p>No secure notes saved yet.</p>
-    {% endif %}
+            <span class="encryption-badge">PROTECTED</span>
+        </section>
 
-    <p>
-        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
-    </p>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash-message {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
 
-</div>
+        <section class="note-editor">
+
+            <div class="editor-heading">
+                <div>
+                    <h2>Create a Secure Note</h2>
+                    <p>Only your authenticated account can access your notes.</p>
+                </div>
+                <span class="editor-icon">✍️</span>
+            </div>
+
+            <form method="POST">
+                <input type="hidden" name="csrf_token"
+                       value="{{ csrf_token() }}">
+                <label for="content">Confidential Information</label>
+
+                <textarea
+                    id="content"
+                    name="content"
+                    placeholder="Write your confidential information here..."
+                    required
+                ></textarea>
+
+                <div class="editor-footer">
+                    <span>🔒 Encrypted storage enabled</span>
+                    <button type="submit" class="save-note-button">
+                        🔐 Encrypt & Save
+                    </button>
+                </div>
+            </form>
+
+        </section>
+
+        <section class="saved-notes-section">
+
+            <div class="saved-notes-heading">
+                <div>
+                    <h2>Your Saved Notes</h2>
+                    <p>Previously saved confidential information.</p>
+                </div>
+                <span class="notes-count">
+                    {{ records|length }} Notes
+                </span>
+            </div>
+
+            {% if records %}
+                {% for record in records %}
+                    <div class="saved-note-card">
+
+                        <div class="saved-note-top">
+                            <span class="note-lock">🔐 Encrypted Record</span>
+                            <span class="note-date">
+                                {{ record.created_at }}
+                            </span>
+                        </div>
+
+                        <div class="saved-note-content">
+                            {{ record.content }}
+                        </div>
+
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-notes">
+                    <div class="empty-icon">📁</div>
+                    <h3>No Secure Notes Yet</h3>
+                    <p>Your saved notes will appear here after encryption.</p>
+                </div>
+            {% endif %}
+
+        </section>
+
+        <footer class="dashboard-footer">
+            <p>SecureVault | Privacy • Encryption • Protection</p>
+        </footer>
+
+    </main>
+
 </body>
 </html>

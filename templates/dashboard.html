@@ -2,20 +2,89 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard | SecureVault</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body>
-    <h1>Welcome to SecureVault</h1>
 
-    <h2>Hello, {{ user.username }}!</h2>
+<body class="dashboard-page">
 
-    <p>Your account is authenticated.</p>
-    <p>Email: {{ user.email }}</p>
+    <nav class="dashboard-navbar">
+        <div class="dashboard-logo">
+            🔐 Secure<span>Vault</span>
+        </div>
 
-    <form method="POST" action="{{ url_for('logout') }}">
-        <input type="hidden" name="csrf_token"
-               value="{{ csrf_token() }}">
-        <button type="submit">Logout</button>
-    </form>
+        <div class="dashboard-nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('secure_notes') }}">Secure Notes</a>
+
+            <form method="POST" action="{{ url_for('logout') }}">
+                <input type="hidden" name="csrf_token"
+                       value="{{ csrf_token() }}">
+                <button type="submit" class="logout-button">Logout</button>
+            </form>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+
+        <section class="welcome-section">
+            <div>
+                <p class="section-label">YOUR PRIVATE WORKSPACE</p>
+                <h1>Welcome back, {{ user.username }} 👋</h1>
+                <p>Manage your account and keep your information protected.</p>
+            </div>
+
+            <div class="account-status">
+                <span class="status-dot"></span>
+                Authenticated
+            </div>
+        </section>
+
+        <section class="dashboard-grid">
+
+            <div class="dashboard-card">
+                <div class="card-icon">🛡️</div>
+                <h3>Account Security</h3>
+                <p>Your account is successfully authenticated.</p>
+                <span class="status-text">● Active</span>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-icon">🔐</div>
+                <h3>Data Protection</h3>
+                <p>SecureVault provides encrypted storage for your private notes.</p>
+                <span class="status-text">● Encryption Enabled</span>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-icon">👤</div>
+                <h3>Account Details</h3>
+                <p><strong>Username:</strong> {{ user.username }}</p>
+                <p><strong>Email:</strong> {{ user.email }}</p>
+                <span class="status-text">● Account Available</span>
+            </div>
+
+        </section>
+
+        <section class="secure-notes-banner">
+            <div>
+                <p class="section-label">PRIVATE STORAGE</p>
+                <h2>Your Secure Notes</h2>
+                <p>Store and access your encrypted personal information.</p>
+            </div>
+
+            <a href="{{ url_for('secure_notes') }}" class="dashboard-action">
+                Open Secure Notes →
+            </a>
+        </section>
+
+        <footer class="dashboard-footer">
+            <p>SecureVault | Built for Privacy and Data Protection</p>
+        </footer>
+
+    </main>
+
 </body>
 </html>
